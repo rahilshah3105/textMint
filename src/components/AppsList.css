@@ -319,6 +319,105 @@
 .apps-page.dark .app-card.theme-extension:hover .app-card-title { color: #ff9d43 !important; }
 .apps-page.dark .app-card.theme-extension:hover .app-card-icon-external { color: #ff9d43; }
 
+/* Additional canonical app themes (TextMint, InstaMint, Image Studio, Portfolio, Chintamani, SalaryCompass, Shree Interiors) */
+.apps-page.light .app-card.theme-writing { background: linear-gradient(180deg, #ffffff, #f8fafc), radial-gradient(circle at top left, rgba(168, 85, 247, 0.06), transparent 45%); }
+.apps-page.light .app-card.theme-writing:hover { border-color: rgba(168, 85, 247, 0.35); }
+.apps-page.light .app-card.theme-writing .app-card-tag { background: rgba(168, 85, 247, 0.08); color: #7c3aed !important; }
+.apps-page.light .app-card.theme-writing .app-card-icon-wrapper { background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.18); color: #7c3aed; }
+.apps-page.light .app-card.theme-writing:hover .app-card-title { color: #7c3aed !important; }
+.apps-page.light .app-card.theme-writing:hover .app-card-icon-external { color: #7c3aed; }
+
+.apps-page.light .app-card.theme-social { background: linear-gradient(180deg, #ffffff, #f8fafc), radial-gradient(circle at top left, rgba(236, 72, 153, 0.06), transparent 45%); }
+.apps-page.light .app-card.theme-social:hover { border-color: rgba(236, 72, 153, 0.35); }
+.apps-page.light .app-card.theme-social .app-card-tag { background: rgba(236, 72, 153, 0.08); color: #db2777 !important; }
+.apps-page.light .app-card.theme-social .app-card-icon-wrapper { background: rgba(236, 72, 153, 0.08); border: 1px solid rgba(236, 72, 153, 0.18); color: #db2777; }
+.apps-page.light .app-card.theme-social:hover .app-card-title { color: #db2777 !important; }
+.apps-page.light .app-card.theme-social:hover .app-card-icon-external { color: #db2777; }
+
+.apps-page.light .app-card.theme-images { background: linear-gradient(180deg, #ffffff, #f8fafc), radial-gradient(circle at top left, rgba(6, 182, 212, 0.06), transparent 45%); }
+.apps-page.light .app-card.theme-images:hover { border-color: rgba(6, 182, 212, 0.35); }
+.apps-page.light .app-card.theme-images .app-card-tag { background: rgba(6, 182, 212, 0.08); color: #0891b2 !important; }
+.apps-page.light .app-card.theme-images .app-card-icon-wrapper { background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.18); color: #0891b2; }
+.apps-page.light .app-card.theme-images:hover .app-card-title { color: #0891b2 !important; }
+.apps-page.light .app-card.theme-images:hover .app-card-icon-external { color: #0891b2; }
+
+.apps-page.light .app-card.theme-hire { background: linear-gradient(180deg, #ffffff, #f8fafc), radial-gradient(circle at top left, rgba(59, 130, 246, 0.06), transparent 45%); }
+.apps-page.light .app-card.theme-hire:hover { border-color: rgba(59, 130, 246, 0.35); }
+.apps-page.light .app-card.theme-hire .app-card-tag { background: rgba(59, 130, 246, 0.08); color: #2563eb !important; }
+.apps-page.light .app-card.theme-hire .app-card-icon-wrapper { background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.18); color: #2563eb; }
+.apps-page.light .app-card.theme-hire:hover .app-card-title { color: #2563eb !important; }
+.apps-page.light .app-card.theme-hire:hover .app-card-icon-external { color: #2563eb; }
+
+.apps-page.light .app-card.theme-community { background: linear-gradient(180deg, #ffffff, #f8fafc), radial-gradient(circle at top left, rgba(20, 184, 166, 0.06), transparent 45%); }
+.apps-page.light .app-card.theme-community:hover { border-color: rgba(20, 184, 166, 0.35); }
+.apps-page.light .app-card.theme-community .app-card-tag { background: rgba(20, 184, 166, 0.08); color: #0d9488 !important; }
+.apps-page.light .app-card.theme-community .app-card-icon-wrapper { background: rgba(20, 184, 166, 0.08); border: 1px solid rgba(20, 184, 166, 0.18); color: #0d9488; }
+.apps-page.light .app-card.theme-community:hover .app-card-title { color: #0d9488 !important; }
+.apps-page.light .app-card.theme-community:hover .app-card-icon-external { color: #0d9488; }
+
+.apps-page.light .app-card.theme-finance { background: linear-gradient(180deg, #ffffff, #f8fafc), radial-gradient(circle at top left, rgba(14, 165, 233, 0.06), transparent 45%); }
+.apps-page.light .app-card.theme-finance:hover { border-color: rgba(14, 165, 233, 0.35); }
+.apps-page.light .app-card.theme-finance .app-card-tag { background: rgba(14, 165, 233, 0.08); color: #0284c7 !important; }
+.apps-page.light .app-card.theme-finance .app-card-icon-wrapper { background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.18); color: #0284c7; }
+.apps-page.light .app-card.theme-finance:hover .app-card-title { color: #0284c7 !important; }
+.apps-page.light .app-card.theme-finance:hover .app-card-icon-external { color: #0284c7; }
+
+.apps-page.light .app-card.theme-interiors { background: linear-gradient(180deg, #ffffff, #f8fafc), radial-gradient(circle at top left, rgba(212, 175, 55, 0.08), transparent 45%); }
+.apps-page.light .app-card.theme-interiors:hover { border-color: rgba(212, 175, 55, 0.4); }
+.apps-page.light .app-card.theme-interiors .app-card-tag { background: rgba(212, 175, 55, 0.10); color: #b8860b !important; }
+.apps-page.light .app-card.theme-interiors .app-card-icon-wrapper { background: rgba(212, 175, 55, 0.10); border: 1px solid rgba(212, 175, 55, 0.22); color: #b8860b; }
+.apps-page.light .app-card.theme-interiors:hover .app-card-title { color: #b8860b !important; }
+.apps-page.light .app-card.theme-interiors:hover .app-card-icon-external { color: #b8860b; }
+
+.apps-page.dark .app-card.theme-writing { border: 1px solid rgba(168, 85, 247, 0.18); background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(9, 15, 28, 0.94)), radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.16), transparent 50%); }
+.apps-page.dark .app-card.theme-writing:hover { border-color: rgba(168, 85, 247, 0.45); box-shadow: 0 15px 35px rgba(168, 85, 247, 0.18); }
+.apps-page.dark .app-card.theme-writing .app-card-tag { background: rgba(168, 85, 247, 0.15); color: #c084fc !important; }
+.apps-page.dark .app-card.theme-writing .app-card-icon-wrapper { background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(168, 85, 247, 0.32); color: #c084fc; }
+.apps-page.dark .app-card.theme-writing:hover .app-card-title { color: #c084fc !important; }
+.apps-page.dark .app-card.theme-writing:hover .app-card-icon-external { color: #c084fc; }
+
+.apps-page.dark .app-card.theme-social { border: 1px solid rgba(236, 72, 153, 0.18); background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(9, 15, 28, 0.94)), radial-gradient(circle at 10% 10%, rgba(236, 72, 153, 0.16), transparent 50%); }
+.apps-page.dark .app-card.theme-social:hover { border-color: rgba(236, 72, 153, 0.45); box-shadow: 0 15px 35px rgba(236, 72, 153, 0.18); }
+.apps-page.dark .app-card.theme-social .app-card-tag { background: rgba(236, 72, 153, 0.15); color: #f472b6 !important; }
+.apps-page.dark .app-card.theme-social .app-card-icon-wrapper { background: rgba(236, 72, 153, 0.18); border: 1px solid rgba(236, 72, 153, 0.32); color: #f472b6; }
+.apps-page.dark .app-card.theme-social:hover .app-card-title { color: #f472b6 !important; }
+.apps-page.dark .app-card.theme-social:hover .app-card-icon-external { color: #f472b6; }
+
+.apps-page.dark .app-card.theme-images { border: 1px solid rgba(6, 182, 212, 0.18); background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(9, 15, 28, 0.94)), radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.16), transparent 50%); }
+.apps-page.dark .app-card.theme-images:hover { border-color: rgba(6, 182, 212, 0.45); box-shadow: 0 15px 35px rgba(6, 182, 212, 0.18); }
+.apps-page.dark .app-card.theme-images .app-card-tag { background: rgba(6, 182, 212, 0.15); color: #22d3ee !important; }
+.apps-page.dark .app-card.theme-images .app-card-icon-wrapper { background: rgba(6, 182, 212, 0.18); border: 1px solid rgba(6, 182, 212, 0.32); color: #22d3ee; }
+.apps-page.dark .app-card.theme-images:hover .app-card-title { color: #22d3ee !important; }
+.apps-page.dark .app-card.theme-images:hover .app-card-icon-external { color: #22d3ee; }
+
+.apps-page.dark .app-card.theme-hire { border: 1px solid rgba(59, 130, 246, 0.18); background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(9, 15, 28, 0.94)), radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.16), transparent 50%); }
+.apps-page.dark .app-card.theme-hire:hover { border-color: rgba(59, 130, 246, 0.45); box-shadow: 0 15px 35px rgba(59, 130, 246, 0.18); }
+.apps-page.dark .app-card.theme-hire .app-card-tag { background: rgba(59, 130, 246, 0.15); color: #60a5fa !important; }
+.apps-page.dark .app-card.theme-hire .app-card-icon-wrapper { background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(59, 130, 246, 0.32); color: #60a5fa; }
+.apps-page.dark .app-card.theme-hire:hover .app-card-title { color: #60a5fa !important; }
+.apps-page.dark .app-card.theme-hire:hover .app-card-icon-external { color: #60a5fa; }
+
+.apps-page.dark .app-card.theme-community { border: 1px solid rgba(20, 184, 166, 0.18); background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(9, 15, 28, 0.94)), radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.16), transparent 50%); }
+.apps-page.dark .app-card.theme-community:hover { border-color: rgba(20, 184, 166, 0.45); box-shadow: 0 15px 35px rgba(20, 184, 166, 0.18); }
+.apps-page.dark .app-card.theme-community .app-card-tag { background: rgba(20, 184, 166, 0.15); color: #2dd4bf !important; }
+.apps-page.dark .app-card.theme-community .app-card-icon-wrapper { background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(20, 184, 166, 0.32); color: #2dd4bf; }
+.apps-page.dark .app-card.theme-community:hover .app-card-title { color: #2dd4bf !important; }
+.apps-page.dark .app-card.theme-community:hover .app-card-icon-external { color: #2dd4bf; }
+
+.apps-page.dark .app-card.theme-finance { border: 1px solid rgba(14, 165, 233, 0.18); background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(9, 15, 28, 0.94)), radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.16), transparent 50%); }
+.apps-page.dark .app-card.theme-finance:hover { border-color: rgba(14, 165, 233, 0.45); box-shadow: 0 15px 35px rgba(14, 165, 233, 0.18); }
+.apps-page.dark .app-card.theme-finance .app-card-tag { background: rgba(14, 165, 233, 0.15); color: #38bdf8 !important; }
+.apps-page.dark .app-card.theme-finance .app-card-icon-wrapper { background: rgba(14, 165, 233, 0.18); border: 1px solid rgba(14, 165, 233, 0.32); color: #38bdf8; }
+.apps-page.dark .app-card.theme-finance:hover .app-card-title { color: #38bdf8 !important; }
+.apps-page.dark .app-card.theme-finance:hover .app-card-icon-external { color: #38bdf8; }
+
+.apps-page.dark .app-card.theme-interiors { border: 1px solid rgba(212, 175, 55, 0.20); background: linear-gradient(180deg, rgba(17, 24, 39, 0.88), rgba(9, 15, 28, 0.94)), radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.16), transparent 50%); }
+.apps-page.dark .app-card.theme-interiors:hover { border-color: rgba(212, 175, 55, 0.48); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.18); }
+.apps-page.dark .app-card.theme-interiors .app-card-tag { background: rgba(212, 175, 55, 0.15); color: #eab308 !important; }
+.apps-page.dark .app-card.theme-interiors .app-card-icon-wrapper { background: rgba(212, 175, 55, 0.18); border: 1px solid rgba(212, 175, 55, 0.32); color: #eab308; }
+.apps-page.dark .app-card.theme-interiors:hover .app-card-title { color: #eab308 !important; }
+.apps-page.dark .app-card.theme-interiors:hover .app-card-icon-external { color: #eab308; }
+
 @media (max-width: 576px) {
     .app-card {
         padding: 18px;

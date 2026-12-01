@@ -1,23 +1,20 @@
 import React from 'react'
+import { MintMenu } from '../mint-ui'
 // import PropTypes from 'prop-types'
-// import React, { useState } from 'react';
 // import { CgDarkMode } from "react-icons/cg";
 
+const THEMES = [
+    { label: 'Blue', tone: 'primary', swatch: 'bg-primary' },
+    { label: 'Red', tone: 'danger', swatch: 'bg-danger' },
+    { label: 'Blue (alt)', tone: 'primary', swatch: 'bg-primary' },
+    { label: 'Blue Accent', tone: 'warning', swatch: 'bg-primary' },
+    { label: 'Grey', tone: 'secondary', swatch: 'bg-secondary' },
+    { label: 'Aqua', tone: 'info', swatch: 'bg-info' },
+    { label: 'Black', tone: 'dark', swatch: 'bg-dark' },
+    { label: 'White', tone: 'light', swatch: 'bg-light text-dark' },
+];
+
 export default function Navbar_Without_props({title, mode, toggleMode}) {
-
-    let color = {
-        textAlign: 'center',
-        display: 'flex',
-        justifyContent: 'center',
-        fontWeight: 'bold',
-        color: 'white'
-    }
-
-    let styleDiv = {
-        height: '30px',
-        width: '8vw',
-        cursor: 'pointer'
-    }
 
     return (
         <>
@@ -32,38 +29,24 @@ export default function Navbar_Without_props({title, mode, toggleMode}) {
                             <li className="nav-item">
                                 <a className="nav-link active" aria-current="page" href="/" style={{ color: mode === 'dark' ? 'white' : 'black' }}>Home</a>
                             </li>
-                            <li className="nav-item dropdown">
-                                <a className="nav-link dropdown-toggle" href="/" role="button" data-bs-toggle="dropdown" aria-expanded="false" style={{ color: mode === 'dark' ? 'white' : 'black' }}>
-                                    Themes
-                                </a>
-                                <ul className="dropdown-menu" style={{ backgroundColor: 'purple' }}>
-                                    <li style={color}>
-                                        <div className="bg-primary rounded mx-1 my-1" onClick={() => { toggleMode('primary') }} style={styleDiv}>Blue</div>
-                                    </li>
-                                    <li style={color}>
-                                        <div className="bg-danger rounded mx-1 my-1" onClick={() => { toggleMode('danger') }} style={styleDiv}>Red</div>
-                                    </li>
-                                    <li style={color}>
-                                        <div className="bg-primary rounded mx-1 my-1" onClick={() => { toggleMode('primary') }} style={styleDiv}>Blue (alt)</div>
-                                    </li>
-                                    <li style={color}>
-                                        <div className="bg-primary rounded mx-1 my-1" onClick={() => { toggleMode('warning') }} style={styleDiv}>Blue Accent</div>
-                                    </li>
-                                    <li style={color}>
-                                        <div className="bg-secondary rounded mx-1 my-1" onClick={() => { toggleMode('secondary') }} style={styleDiv}>Grey</div>
-                                    </li>
-                                    <li style={color}>
-                                        <div className="bg-info rounded mx-1 my-1" onClick={() => { toggleMode('info') }} style={styleDiv}>Aqua</div>
-                                    </li>
-                                    <li style={color}>
-                                        <div className="bg-dark rounded mx-1 my-1" onClick={() => { toggleMode('dark') }} style={styleDiv}>Black</div>
-                                    </li>
-                                    <li style={color}>
-                                        <div className="bg-light text-dark rounded mx-1 my-1" onClick={() => { toggleMode('light') }} style={styleDiv}>White</div>
-                                    </li>
-
-                                    {/* <li><hr class="dropdown-divider" /></li> */}
-                                </ul>
+                            <li className="nav-item">
+                                <MintMenu
+                                    label="Themes"
+                                    ariaLabel="Choose a theme"
+                                    align="left"
+                                    className="navbar-theme-menu"
+                                    items={THEMES.map((theme) => ({
+                                        label: theme.label,
+                                        icon: (
+                                            <span
+                                                className={`${theme.swatch} rounded d-inline-block`}
+                                                style={{ width: 20, height: 20 }}
+                                                aria-hidden="true"
+                                            />
+                                        ),
+                                        onClick: () => toggleMode(theme.tone),
+                                    }))}
+                                />
                             </li>
                             {/* <li className="nav-item">
                                 <a className="nav-link" href="/" style={{ color: mode === 'dark' ? 'white' : 'black' }}>{aboutText}</a>

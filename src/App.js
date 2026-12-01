@@ -1,36 +1,116 @@
 // import logo from './logo.svg';
 import './App.css';
 import './ModernUI.css';
-import Navbar from './components/Navbar';
+import './mint-ui/mint.css';
+import './mint-ui/mint-bootstrap-compat.css';
+import './mint-ui/mint-compat.css';
 import TextForm from './components/TextForm';
 import React, { useState, useEffect } from 'react';
 import Alert from './components/Alert';
 import TextComparison from './components/TextComparison';
 import UtilityTools from './components/UtilityTools';
-import CookieConsentBanner from './components/CookieConsentBanner';
-import AdBanner from './components/AdBanner';
-import PrivacyPolicyModal from './components/PrivacyPolicyModal';
 import AppsList from './components/AppsList';
+import {
+  MintHeader,
+  MintFooter,
+  AdSlot,
+  SponsorCard,
+  DonateCard,
+  ToolGuide,
+  CookieConsent,
+  useMintTheme,
+  MINT_CONFIG,
+} from './mint-ui';
+
+const GUIDE_SECTIONS = [
+  {
+    heading: 'What TextMint does',
+    body: 'TextMint is a writing workbench for the small jobs that interrupt real work: counting words, changing case, removing duplicate lines, comparing two drafts and cleaning pasted text. Everything runs in your browser, so drafts, notes and client copy are never uploaded.',
+  },
+  {
+    heading: 'Word, character and reading-time counts',
+    body: 'Paste or type text into the editor and the counters update as you write. Word count is useful for essays, meta descriptions and assignment limits. Character count matters for titles, tweets and SMS. Reading time is an estimate based on 200–250 words per minute, which is a reasonable average for general content.',
+  },
+  {
+    heading: 'Case conversion and cleaning',
+    body: 'Use sentence case for headings and body copy, title case for article titles, and UPPER or lower case for labels and data normalisation. The cleaning tools remove extra spaces, blank lines and duplicate lines. Remove duplicates before sending a list to a developer or importing it into a spreadsheet, because hidden duplicates cause most merge and count errors.',
+  },
+  {
+    heading: 'Comparing two pieces of text',
+    body: 'The comparison view highlights additions and removals between two drafts. Paste the original on one side and the revised version on the other. It is useful for checking a client edit, verifying that a translation kept every paragraph, or confirming what changed between two versions of a contract summary. Always read the result rather than trusting a highlight alone.',
+  },
+  {
+    heading: 'Privacy and local processing',
+    body: 'Text is processed with JavaScript in your browser. We do not store your drafts on a server, and there is no account or document history in the cloud. Closing the tab clears the working text unless your browser restores form values. Avoid pasting passwords, API keys or personal data you would not put in a local text file.',
+  },
+  {
+    heading: 'Practical writing workflow',
+    body: 'Draft in the editor, run a duplicate-line check, then compare against the previous version before publishing. For SEO, keep titles under about 60 characters and meta descriptions under about 155. For social posts, check the character limit before pasting into the platform. Small checks prevent most formatting and truncation mistakes.',
+  },
+];
+
+const GUIDE_FAQS = [
+  {
+    q: 'Is TextMint free?',
+    a: 'Yes. The editor, counters, comparison tool and utility tools are free. The site may show clearly labelled ads or sponsor messages to cover hosting costs.',
+  },
+  {
+    q: 'Is my text uploaded anywhere?',
+    a: 'No. Text is processed in your browser. There is no server-side document store and no account.',
+  },
+  {
+    q: 'Can I use it for client work?',
+    a: 'Yes, for text you are allowed to handle. Because processing is local, the main risk is your own device and browser extensions, not our servers.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'After the page has loaded once, the tools continue to work without a network connection in most browsers.',
+  },
+  {
+    q: 'Which tool should I use for SEO copy?',
+    a: 'Use the editor for word and character counts, then the comparison tool to review edits. Keep titles and descriptions within the limits shown by your CMS or SEO plugin.',
+  },
+];
 
 function App() {
-  const [mode, setMode] = useState(localStorage.getItem('mode') || 'light');
+  const { theme, toggleTheme } = useMintTheme();
+  const mode = theme;
   const [alert, setAlert] = useState(null);
-  const [activeTab, setActiveTab] = useState(localStorage.getItem('activeTab') || 'textForm');
-  const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
+  const normalizeAppPath = (value) => {
+    const path = value || '/';
+    const normalized = path.replace(/\/+$/, '');
+    return normalized || '/';
+  };
 
-  // Save preferences to localStorage
+  const [activeTab, setActiveTab] = useState(() => {
+    const path = normalizeAppPath(window.location.pathname);
+    if (path === '/apps') return 'apps';
+    return localStorage.getItem('activeTab') || 'textForm';
+  });
+
   useEffect(() => {
-    localStorage.setItem('mode', mode);
     localStorage.setItem('activeTab', activeTab);
-  }, [mode, activeTab]);
+  }, [activeTab]);
 
   useEffect(() => {
-    document.body.classList.remove('bg-light', 'bg-dark');
-    document.body.classList.add(`bg-${mode}`);
-  }, [mode]);
+    if (typeof window === 'undefined') return;
+    const target = activeTab === 'apps' ? '/apps' : '/';
+    if (normalizeAppPath(window.location.pathname) !== target) {
+      window.history.pushState({ activeTab }, '', target);
+    }
+  }, [activeTab]);
 
-  const pathname = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname : '/';
-  const isAppsPage = pathname === '/apps' || pathname === '/apps/';
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = normalizeAppPath(window.location.pathname);
+      setActiveTab(path === '/apps' ? 'apps' : (localStorage.getItem('activeTab') || 'textForm'));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // SPA navigation: keep everything client-side (no full page reloads / 404s)
+  const isAppsPage = activeTab === 'apps';
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -54,11 +134,12 @@ function App() {
     setAlert({ msg: message, type: type });
   };
 
-  const toggleMode = (cls) => {
-    const newMode = cls === 'light' ? 'light' : 'dark';
-    setMode(newMode);
-    showAlert("Mode has been changed...", "success");
-  };
+  const adClient = process.env.REACT_APP_ADSENSE_CLIENT_ID || '';
+  const topAdSlot = process.env.REACT_APP_ADSENSE_TOP_SLOT || '';
+  const midAdSlot = process.env.REACT_APP_ADSENSE_MID_SLOT || '';
+  const textFormAdSlot = process.env.REACT_APP_ADSENSE_TEXTFORM_SLOT || '';
+  const comparisonAdSlot = process.env.REACT_APP_ADSENSE_COMPARISON_SLOT || '';
+  const toolsAdSlot = process.env.REACT_APP_ADSENSE_TOOLS_SLOT || '';
 
   const renderActiveTab = () => {
     switch (activeTab) {
@@ -73,170 +154,133 @@ function App() {
     }
   };
 
-  const tabAccent = '#6366f1';
-  const adClient = process.env.REACT_APP_ADSENSE_CLIENT_ID || '';
-  const topAdSlot = process.env.REACT_APP_ADSENSE_TOP_SLOT || '';
-  const midAdSlot = process.env.REACT_APP_ADSENSE_MID_SLOT || '';
-  const textFormAdSlot = process.env.REACT_APP_ADSENSE_TEXTFORM_SLOT || '';
-  const comparisonAdSlot = process.env.REACT_APP_ADSENSE_COMPARISON_SLOT || '';
-  const toolsAdSlot = process.env.REACT_APP_ADSENSE_TOOLS_SLOT || '';
+  const tabs = [
+    { key: 'textForm', label: 'Text Editor' },
+    { key: 'textComparison', label: 'Compare' },
+    { key: 'utilityTools', label: 'Utilities' },
+    { key: 'apps', label: 'All apps' },
+  ];
+
+  const navLinks = [
+    ...tabs.map((tab) => ({
+      label: tab.label,
+      active: activeTab === tab.key,
+      onClick: () => setActiveTab(tab.key),
+    })),
+    { label: 'Guide', href: '#guide' },
+  ];
 
   return (
-    <>
-      <Navbar
-        title="TextMint"
-        mode={mode}
-        toggleMode={toggleMode}
-        onPrivacyPolicyClick={() => setShowPrivacyPolicy(true)}
+    <div className="mint-app">
+      <a className="mint-skip-link" href="#main">Skip to content</a>
+
+      <MintHeader
+        brand="TextMint"
+        tagline="Text & writing utilities"
+        links={navLinks}
+        homeHref="/"
+        theme={mode}
+        onToggleTheme={toggleTheme}
+        actions={
+          <a
+            className="mint-btn mint-btn--secondary mint-btn--sm"
+            href={MINT_CONFIG.suiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            All tools
+          </a>
+        }
       />
-      {isAppsPage ? (
-        <AppsList mode={mode} adClient={adClient} adSlot={midAdSlot} onPrivacyPolicyClick={() => setShowPrivacyPolicy(true)} />
-      ) : (
-        <>
-          <Alert alert={alert} onDismiss={() => setAlert(null)} />
-          <CookieConsentBanner />
-          <div className="container my-3 page-container">
-            <AdBanner
-              client={adClient}
-              slot={topAdSlot}
-              mode={mode}
-              ariaLabel="Sponsored banner placement"
-              className="mb-4"
-              minHeight="120px"
-            />
 
-            <div className="row g-4 home-layout-row">
-              <main className="col-12 col-lg-8 col-xxl-9">
-                {/* Tab Navigation */}
-                <div className="mb-4 py-4 main-toolbar d-flex flex-wrap justify-content-between align-items-center gap-3">
-                  <ul
-                    className="nav nav-tabs flex-grow-1"
-                    style={{ borderBottom: `2px solid ${mode === 'dark' ? '#2d3748' : '#e2e5fc'}` }}
-                  >
-                    {[
-                      { key: 'textForm', label: 'Text Editor' },
-                      { key: 'textComparison', label: 'Text Comparison' },
-                      { key: 'utilityTools', label: 'Utility Tools' },
-                    ].map(tab => (
-                      <li className="nav-item" key={tab.key}>
-                        <button
-                          className={`nav-link modern-tab-link border-0 ${activeTab === tab.key ? 'active' : ''}`}
-                          onClick={() => setActiveTab(tab.key)}
-                          aria-current={activeTab === tab.key ? 'page' : undefined}
-                          style={{
-                            color: activeTab === tab.key ? tabAccent : (mode === 'dark' ? '#8b949e' : '#6b7280'),
-                            fontWeight: activeTab === tab.key ? '600' : '400',
-                            background: 'transparent',
-                            borderRadius: 0,
-                            padding: '10px 18px',
-                            transition: 'color 0.2s ease, transform 0.2s ease'
-                          }}
-                        >
-                          {tab.label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+      <main className="mint-main" id="main">
+        <section className="mint-container" style={{ paddingTop: 22 }}>
+          <AdSlot client={adClient} slot={topAdSlot} minHeight={90} />
+        </section>
 
-                {/* Tab Content */}
-                <div className="tab-content">
-                  {renderActiveTab()}
-                </div>
-
-                <AdBanner
-                  client={adClient}
-                  slot={midAdSlot}
-                  mode={mode}
-                  ariaLabel="Sponsored content placement"
-                  className="mt-4 d-block d-lg-none"
-                />
-              </main>
-
-              <aside className="col-12 col-lg-4 col-xxl-3 d-none d-lg-block">
-                <div className="home-ad-rail">
-                  <AdBanner
-                    client={adClient}
-                    slot={topAdSlot}
-                    mode={mode}
-                    ariaLabel="Sponsored sidebar placement"
-                    className="mb-3"
-                    minHeight="250px"
-                  />
-                  <AdBanner
-                    client={adClient}
-                    slot={midAdSlot}
-                    mode={mode}
-                    ariaLabel="Sponsored sidebar placement secondary"
-                    className="mt-3"
-                    minHeight="250px"
-                  />
-                </div>
-              </aside>
+        {isAppsPage ? (
+          <div className="mint-container" style={{ paddingBottom: 28 }}>
+            <div className="mint-card">
+              <AppsList mode={mode} adClient={adClient} adSlot={midAdSlot} />
             </div>
           </div>
+        ) : (
+          <div className="mint-container" style={{ paddingBottom: 28 }}>
+            <header style={{ marginBottom: 20 }}>
+              <span className="mint-eyebrow">Write &middot; clean &middot; compare</span>
+              <h1 className="mint-h1" style={{ marginTop: 8 }}>TextMint</h1>
+              <p className="mint-lead">
+                Count words, change case, remove duplicates and compare drafts in your browser.
+                No account, no upload, no document history on a server.
+              </p>
+              <div className="mint-row" style={{ marginTop: 14 }}>
+                <span className="mint-badge mint-badge--success">Processed locally</span>
+                <span className="mint-badge">Free</span>
+                <span className="mint-badge mint-badge--violet">No sign-up</span>
+              </div>
+            </header>
 
-          <PrivacyPolicyModal
-            open={showPrivacyPolicy}
-            mode={mode}
-            onClose={() => setShowPrivacyPolicy(false)}
-          />
+            <Alert alert={alert} onDismiss={() => setAlert(null)} />
 
-          {activeTab === 'textForm' && (
-            <AdBanner
-              client={adClient}
-              slot={textFormAdSlot}
-              mode={mode}
-              ariaLabel="Sponsored inline placement for the text editor"
-              className="container mb-4"
-              minHeight="280px"
-            />
-          )}
+            <div className="mint-row" style={{ marginBottom: 18 }}>
+              <div className="mint-tabs" role="tablist" aria-label="Text tools">
+                {tabs.map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab.key}
+                    className={`mint-tab${activeTab === tab.key ? ' is-active' : ''}`}
+                    onClick={() => setActiveTab(tab.key)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-          {activeTab === 'textComparison' && (
-            <AdBanner
-              client={adClient}
-              slot={comparisonAdSlot}
-              mode={mode}
-              ariaLabel="Sponsored inline placement for the comparison tool"
-              className="container mb-4"
-              minHeight="280px"
-            />
-          )}
+            <div className="tab-content">{renderActiveTab()}</div>
 
-          {activeTab === 'utilityTools' && (
-            <AdBanner
-              client={adClient}
-              slot={toolsAdSlot}
-              mode={mode}
-              ariaLabel="Sponsored inline placement for utility tools"
-              className="container mb-4"
-              minHeight="280px"
-            />
-          )}
+            <section style={{ marginTop: 26 }}>
+              <div className="mint-grid mint-grid-2">
+                <SponsorCard
+                  title="Reach writers and developers"
+                  description="TextMint is used for editing, SEO copy checks and data cleaning. A writing, grammar or productivity sponsor fits naturally here."
+                  cta="Ask about placement"
+                />
+                <DonateCard />
+              </div>
+            </section>
 
-          <footer
-            className="custom-app-footer mt-5 pt-4 pb-2 px-5 d-flex flex-wrap justify-content-between align-items-center gap-3"
-            style={{
-              borderTop: `1px solid ${mode === 'dark' ? '#2d3748' : '#e5e7eb'}`,
-              color: mode === 'dark' ? '#8b949e' : '#6b7280',
-              fontSize: '0.9rem'
-            }}
-          >
-            <button
-              type="button"
-              className="btn btn-link p-0 footer-item-left"
-              onClick={() => setShowPrivacyPolicy(true)}
-              style={{ color: '#6366f1', textDecoration: 'none', fontWeight: '600', fontSize: '0.9rem' }}
-            >
-              Privacy Policy
-            </button>
-            <span className="footer-item-center" style={{ fontWeight: '500' }}>Made with ❤️ in India</span>
-            <span className="footer-item-right">© {new Date().getFullYear()} TextMint. All rights reserved.</span>
-          </footer>
-        </>
-      )}
-    </>
+            <AdSlot client={adClient} slot={midAdSlot} minHeight={250} style={{ marginTop: 22 }} />
+          </div>
+        )}
+
+        <ToolGuide
+          id="guide"
+          eyebrow="Writing guide"
+          title="Clean, count and compare text without uploading it"
+          intro="TextMint handles the small text jobs that slow down writing and development work. This guide explains the counters, cleaning tools, comparison view and privacy model."
+          sections={GUIDE_SECTIONS}
+          faqs={GUIDE_FAQS}
+          related={[
+            { label: 'DevMint developer tools', href: 'https://devmint-tools.vercel.app/' },
+            { label: 'TaskMint todo list', href: 'https://taskmint-tools.vercel.app/' },
+            { label: 'PassGen password generator', href: 'https://passgen-tools.vercel.app/' },
+          ]}
+        />
+
+        <section className="mint-container" style={{ paddingBottom: 28 }}>
+          <AdSlot client={adClient} slot={topAdSlot} minHeight={90} />
+        </section>
+      </main>
+
+      <MintFooter
+        brand="TextMint"
+        description="A local-first text editor, counter, cleaner and comparison tool. Part of the Mint suite."
+      />
+      <CookieConsent />
+    </div>
   );
 }
 

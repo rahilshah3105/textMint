@@ -1,53 +1,39 @@
 import React from 'react';
 import './AppsList.css';
 import AdBanner from './AdBanner';
-import { ExternalLink, ClipboardList, Code, KeyRound, Newspaper, Users } from 'lucide-react';
-import { FaChrome } from 'react-icons/fa';
+import {
+  ExternalLink,
+  ClipboardList,
+  Code,
+  KeyRound,
+  Newspaper,
+  Users,
+  Type,
+  Image as ImageIcon,
+  Briefcase,
+  Wallet,
+  Building2,
+} from 'lucide-react';
+import { getAllApps } from '../mint-ui/all-apps';
 
-const APPS = [
-    {
-        title: 'Code Formatter',
-        description: 'Format your code snippets with a simple interface supporting multiple languages and themes.',
-        url: 'https://devmint-tools.vercel.app/',
-        tag: 'Developer Tools',
-        icon: <Code size={22} className="text-purple-400" />
-    },
-    {
-        title: 'Instagram Analyzer',
-        description: 'Analyze your Instagram connections, unfollowers, requests, and profile interactions.',
-        url: 'https://instautility.netlify.app/',
-        tag: 'Social',
-        icon: <Users size={22} className="text-pink-400" />
-    },
-    {
-        title: 'Password Manager',
-        description: 'Generate secure passwords and manage them in a local vault with simple import/export support.',
-        url: 'https://passgen-tools.vercel.app/',
-        tag: 'Security',
-        icon: <KeyRound size={22} className="text-emerald-400" />
-    },
-    {
-        title: 'Task Manager',
-        description: 'Plan your day with a clean task board for creating, tracking, and completing daily to-dos.',
-        url: 'https://taskmint-tools.vercel.app/',
-        tag: 'Productivity',
-        icon: <ClipboardList size={22} className="text-indigo-400" />
-    },
-    {
-        title: 'NewsPulse',
-        description: 'Read latest headlines by category with a responsive news reader featuring bookmarks and dark mode.',
-        url: 'https://getyournewspulse.netlify.app/',
-        tag: 'Information',
-        icon: <Newspaper size={22} className="text-amber-400" />
-    },
-    {
-        title: 'Chrome Extension',
-        description: 'Access all your favorite developer, social, and security utilities instantly from your browser toolbar.',
-        url: 'https://github.com/rahilshah3105',
-        tag: 'Extension',
-        icon: <FaChrome size={22} className="text-orange-400" />
-    },
-];
+const ICONS = {
+    code: <Code size={22} className="text-purple-400" />,
+    password: <KeyRound size={22} className="text-emerald-400" />,
+    tasks: <ClipboardList size={22} className="text-indigo-400" />,
+    text: <Type size={22} className="text-violet-400" />,
+    instagram: <Users size={22} className="text-pink-400" />,
+    news: <Newspaper size={22} className="text-amber-400" />,
+    image: <ImageIcon size={22} className="text-cyan-400" />,
+    portfolio: <Briefcase size={22} className="text-blue-400" />,
+    chintamani: <Users size={22} className="text-teal-400" />,
+    salary: <Wallet size={22} className="text-sky-400" />,
+    shree: <Building2 size={22} className="text-yellow-500" />,
+};
+
+const APPS = getAllApps().map((app) => ({
+    ...app,
+    icon: ICONS[app.iconKey] || <ExternalLink size={22} className="text-blue-400" />,
+}));
 
 export default function AppsList({ mode = 'light', adClient = '', adSlot = '', onPrivacyPolicyClick = () => { } }) {
     const isDark = mode === 'dark';
@@ -56,15 +42,15 @@ export default function AppsList({ mode = 'light', adClient = '', adSlot = '', o
             <div className="apps-container container page-container" style={{ minHeight: 'auto' }}>
                 <div className="row gx-4">
                     <main className="col-12 col-lg-8 col-xxl-9">
-                        <h1 className="apps-heading">Our Apps</h1>
-                        <p className="lead" style={{ color: isDark ? '#cbd5e1' : '#374151' }}>Explore our suite of tools and projects — click any card to visit.</p>
+                        <h1 className="apps-heading">All Projects</h1>
+                        <p className="lead" style={{ color: isDark ? '#cbd5e1' : '#374151' }}>Every active project in the workspace. Local links open the running dev servers; deployed links open the live sites.</p>
 
                         <div className="apps-grid">
                             {APPS.map((app, idx) => (
-                                <a key={idx} className={`app-card theme-${app.tag.toLowerCase().replace(/\s+/g, '-')}`} href={app.url} target="_blank" rel="noopener noreferrer">
+                                <a key={idx} className={`app-card theme-${app.theme}`} href={app.url} target="_blank" rel="noopener noreferrer">
                                     <div className="app-card-header">
                                         <div className="app-card-header-left">
-                                            <div className={`app-card-icon-wrapper theme-${app.tag.toLowerCase().replace(/\s+/g, '-')}`}>
+                                            <div className={`app-card-icon-wrapper theme-${app.theme}`}>
                                                 {app.icon}
                                             </div>
                                             <div className="app-card-title-group">

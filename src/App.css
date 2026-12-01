@@ -103,3 +103,26 @@ html {
     text-align: right;
   }
 }
+
+/* Legacy navbar theme picker: keep the nav-link look with the shared menu */
+.mint-menu-control.navbar-theme-menu {
+  --mint-control-radius: 8px;
+  --mint-control-bg: transparent;
+  --mint-control-border: transparent;
+  --mint-control-border-strong: transparent;
+}
+
+.mint-menu-control.navbar-theme-menu .mint-menu-control__trigger {
+  min-height: 2.5rem;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.mint-menu-control.navbar-theme-menu .mint-menu-control__trigger:focus-visible {
+  box-shadow: 0 0 0 3px var(--mint-control-accent-soft);
+}
+
+.mint-menu-control.navbar-theme-menu .mint-menu-control__trigger:hover:not(:disabled) {
+  background: transparent;
+}
