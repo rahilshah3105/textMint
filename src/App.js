@@ -15,7 +15,7 @@ import {
   MintFooter,
   AdSlot,
   SponsorCard,
-  DonateCard,
+  // DonateCard, // Donate section temporarily disabled
   ToolGuide,
   CookieConsent,
   useMintTheme,
@@ -242,13 +242,13 @@ function App() {
             <div className="tab-content">{renderActiveTab()}</div>
 
             <section style={{ marginTop: 26 }}>
-              <div className="mint-grid mint-grid-2">
+              <div className="mint-grid">
                 <SponsorCard
                   title="Reach writers and developers"
                   description="TextMint is used for editing, SEO copy checks and data cleaning. A writing, grammar or productivity sponsor fits naturally here."
                   cta="Ask about placement"
                 />
-                <DonateCard />
+                {/* <DonateCard /> — donate section temporarily disabled */}
               </div>
             </section>
 

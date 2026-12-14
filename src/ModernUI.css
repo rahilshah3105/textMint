@@ -677,6 +677,33 @@ body.bg-dark .help-button-shell__popover-body {
   }
 }
 
+/* On phones an absolutely anchored tooltip would run off the viewport when its
+   compact trigger sits near an edge. Anchor it to the viewport instead. */
+@media (max-width: 768px) {
+  .help-button-shell__popover,
+  .help-button-shell--compact .help-button-shell__popover {
+    position: fixed;
+    top: auto;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    transform: translateY(8px) scale(0.98);
+    z-index: 200;
+  }
+
+  .help-button-shell__popover::before {
+    display: none;
+  }
+
+  .help-button-shell:hover .help-button-shell__popover,
+  .help-button-shell:focus-within .help-button-shell__popover {
+    transform: translateY(0) scale(1);
+  }
+}
+
 .selected-action-pill {
   display: inline-flex;
   align-items: center;
