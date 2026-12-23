@@ -59,6 +59,17 @@ export default function Navbar({ title = 'Set title here', mode = 'light', toggl
                                     Apps
                                 </a>
                             </li>
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link navbar-tab-link"
+                                    href="https://mintkit.onrender.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ fontWeight: 600, padding: '8px 16px', borderRadius: '8px' }}
+                                >
+                                    ToolTrove ↗
+                                </a>
+                            </li>
                         </ul>
 
                         {/* Help Button */}
