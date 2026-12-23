@@ -135,6 +135,7 @@ export default function TextComparison(props) {
         </div>
       </div>
 
+        {/* AdBanner temporarily disabled
         <AdBanner
           client={adClient}
           slot={adSlot}
@@ -143,6 +144,7 @@ export default function TextComparison(props) {
           className="my-4 d-block d-lg-none"
           minHeight="280px"
         />
+        */}
       
       {comparisonResult && (
         <div className="mt-4">

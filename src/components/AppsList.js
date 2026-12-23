@@ -65,18 +65,21 @@ export default function AppsList({ mode = 'light', adClient = '', adSlot = '', o
                             ))}
                         </div>
 
-                        {/* Inline Ad for mobile/tablet screens */}
+                        {/* Inline Ad for mobile/tablet screens — temporarily disabled
                         <div className="d-block d-lg-none mt-4">
                             <AdBanner client={adClient} slot={adSlot} mode={mode} minHeight="250px" ariaLabel="Mobile apps page ad" />
                         </div>
+                        */}
                     </main>
 
+                    {/* Ad rail — temporarily disabled
                     <aside className="col-12 col-lg-4 col-xxl-3 d-none d-lg-block">
                         <div className="home-ad-rail">
                             <AdBanner client={adClient} slot={adSlot} mode={mode} className="mb-3" minHeight="250px" ariaLabel="Apps page ad" />
                             <AdBanner client={adClient} slot={adSlot} mode={mode} className="mt-3" minHeight="250px" ariaLabel="Secondary ad" />
                         </div>
                     </aside>
+                    */}
                 </div>
 
                 <footer

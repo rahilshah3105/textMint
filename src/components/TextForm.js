@@ -570,6 +570,7 @@ export default function TextForm(props) {
           ></textarea>
         </div>
 
+        {/* AdBanner temporarily disabled
         <AdBanner
           client={adClient}
           slot={adSlot}
@@ -578,6 +579,7 @@ export default function TextForm(props) {
           className="mb-4 d-block d-lg-none"
           minHeight="280px"
         />
+        */}
 
         {/* Basic Text Operations */}
         <div className="mb-3">

@@ -307,6 +307,7 @@ export default function UtilityTools(props) {
         </div>
       </div>
 
+      {/* AdBanner temporarily disabled
       <AdBanner
         client={adClient}
         slot={adSlot}
@@ -315,6 +316,7 @@ export default function UtilityTools(props) {
         className="mb-4 d-block d-lg-none"
         minHeight="280px"
       />
+      */}
 
       {/* Input/Output Section */}
       <div className="row">

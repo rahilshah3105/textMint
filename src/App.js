@@ -194,18 +194,20 @@ function App() {
       />
 
       <main className="mint-main" id="main">
+        {/* Top AdSlot temporarily disabled
         <section className="mint-container" style={{ paddingTop: 22 }}>
           <AdSlot client={adClient} slot={topAdSlot} minHeight={90} />
         </section>
+        */}
 
         {isAppsPage ? (
-          <div className="mint-container" style={{ paddingBottom: 28 }}>
+          <div className="mint-container" style={{ paddingTop: 22, paddingBottom: 28 }}>
             <div className="mint-card">
               <AppsList mode={mode} adClient={adClient} adSlot={midAdSlot} />
             </div>
           </div>
         ) : (
-          <div className="mint-container" style={{ paddingBottom: 28 }}>
+          <div className="mint-container" style={{ paddingTop: 22, paddingBottom: 28 }}>
             <header style={{ marginBottom: 20 }}>
               <span className="mint-eyebrow">Write &middot; clean &middot; compare</span>
               <h1 className="mint-h1" style={{ marginTop: 8 }}>TextMint</h1>
@@ -241,6 +243,7 @@ function App() {
 
             <div className="tab-content">{renderActiveTab()}</div>
 
+            {/* SponsorCard, DonateCard & Mid AdSlot temporarily disabled
             <section style={{ marginTop: 26 }}>
               <div className="mint-grid">
                 <SponsorCard
@@ -248,11 +251,12 @@ function App() {
                   description="TextMint is used for editing, SEO copy checks and data cleaning. A writing, grammar or productivity sponsor fits naturally here."
                   cta="Ask about placement"
                 />
-                {/* <DonateCard /> — donate section temporarily disabled */}
+                <DonateCard />
               </div>
             </section>
 
             <AdSlot client={adClient} slot={midAdSlot} minHeight={250} style={{ marginTop: 22 }} />
+            */}
           </div>
         )}
 
@@ -270,9 +274,11 @@ function App() {
           ]}
         />
 
+        {/* Bottom AdSlot temporarily disabled
         <section className="mint-container" style={{ paddingBottom: 28 }}>
           <AdSlot client={adClient} slot={topAdSlot} minHeight={90} />
         </section>
+        */}
       </main>
 
       <MintFooter
